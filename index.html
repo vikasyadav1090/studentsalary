@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Govt Exams Prep - Modern Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  
+  <style>
+    /* ========================================
+    Improved Theme & Variables
+    ========================================
+    */
+    :root {
+      --primary-color: #0056b3;
+      --primary-dark: #00459e;
+      --secondary-color: #FFC107;
+      --background-color: #f8f9fa;
+      --text-color: #333;
+      --card-bg: #ffffff;
+      --success-color: #28a745;
+      --success-dark: #218838;
+      --referral-color: #6f42c1;
+      --border-radius: 15px; /* Added for consistency */
+      --shadow: 0 4px 15px rgba(0,0,0,0.08);
+      --shadow-hover: 0 8px 25px rgba(0, 86, 179, 0.12);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', Arial, sans-serif;
+      background: var(--background-color);
+      color: var(--text-color);
+      line-height: 1.6;
+    }
+
+    /* ========================================
+    Hero Section
+    ========================================
+    */
+    .hero {
+      background: linear-gradient(45deg, var(--primary-color), #003f82);
+      height: 60vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      padding: 0 20px;
+    }
+    .hero-content {
+      z-index: 1;
+      max-width: 700px;
+      animation: fadeInDown 1s ease-out;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 5vw, 36px); /* Responsive font size */
+      font-weight: 700;
+      margin-bottom: 25px;
+      line-height: 1.4;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+    .hero button {
+      padding: 14px 30px;
+      font-size: 18px;
+      background: var(--secondary-color);
+      color: #000;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hero button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+
+    /* ========================================
+    Image Slider Section
+    ========================================
+    */
+    .slider-container {
+        position: relative;
+        width: 100%;
+        height: 60vh;
+        overflow: hidden;
+        color: white;
+    }
+    .slide {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background-size: cover;
+        background-position: center;
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+        animation: zoomEffect 20s infinite;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+    .slide.active {
+        opacity: 1;
+    }
+    .slide::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.2));
+    }
+    .slide-content {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+        padding: 20px;
+        animation: fadeInUp 1.5s ease-out;
+    }
+    .slide-content h2 {
+        font-size: clamp(30px, 6vw, 40px); /* Responsive font size */
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-shadow: 0 2px 5px rgba(0,0,0,0.7);
+    }
+    .slide-content p {
+        font-size: clamp(16px, 3vw, 18px); /* Responsive font size */
+        text-shadow: 0 1px 3px rgba(0,0,0,0.7);
+    }
+
+    /* ========================================
+    Courses Section
+    ========================================
+    */
+    .courses {
+      padding: 60px 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .course-card {
+      background: var(--card-bg);
+      padding: 25px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      /* IMPROVEMENT: Animation will be triggered by JS on scroll */
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    .course-card.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .course-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+    }
+    .course-card h3 {
+      color: var(--primary-color);
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+    .course-card p {
+      font-size: 15px;
+      color: #555;
+    }
+    
+    /* ========================================
+    Offer Section
+    ========================================
+    */
+    #offer-section {
+      text-align: center;
+      padding: 50px 20px;
+      background: var(--card-bg);
+      margin: 40px 20px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+    }
+    .offer h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary-color);
+      margin-bottom: 10px;
+    }
+    .offer p {
+      font-size: 18px;
+      color: #666;
+    }
+    .price {
+      font-size: 24px;
+      margin: 20px 0;
+    }
+    .price del {
+      color: #999;
+      margin-right: 15px;
+      font-size: 22px;
+    }
+    .price span {
+      color: var(--success-color);
+      font-weight: bold;
+      font-size: 42px;
+    }
+    .buy-button {
+        padding: 15px 40px;
+        font-size: 20px;
+        background: linear-gradient(45deg, var(--success-color), #20c997);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: 600;
+        margin-top: 20px;
+        box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        animation: pulse 2s infinite;
+    }
+    .buy-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(40, 167, 69, 0.6);
+        animation-play-state: paused;
+    }
+
+    /* ========================================
+    Testimonials Section
+    ========================================
+    */
+    .testimonials {
+        padding: 50px 20px;
+        text-align: center;
+    }
+    .testimonials h2 {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: 40px;
+    }
+    .testimonial-container {
+        display: flex;
+        gap: 20px;
+        max-width: 1400px;
+        margin: 0 auto;
+        overflow-x: auto;
+        padding-bottom: 20px;
+        /* IMPROVEMENT: Smoother scrolling on touch devices */
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none; /* Hide scrollbar for Firefox */
+    }
+    .testimonial-container::-webkit-scrollbar {
+        display: none; /* Hide scrollbar for Chrome, Safari, Opera */
+    }
+    .testimonial-card {
+        flex: 0 0 280px; /* Slightly wider cards */
+        background: var(--card-bg);
+        padding: 25px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--shadow);
+        text-align: center;
+        border-top: 4px solid var(--primary-color);
+    }
+    .testimonial-card p {
+        font-size: 15px;
+        color: #555;
+        font-style: italic;
+    }
+    .testimonial-card h4 {
+        margin: 15px 0 5px 0;
+        color: var(--text-color);
+    }
+    .testimonial-card span {
+        color: var(--secondary-color);
+        font-size: 16px;
+    }
+
+    /* ========================================
+    Floating Buttons
+    ========================================
+    */
+    .floating-buttons {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 999;
+    }
+    .floating-buttons button {
+      border: none;
+      padding: 12px 20px;
+      border-radius: 30px;
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .floating-buttons button:hover {
+        transform: scale(1.05) translateX(-5px);
+        box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    }
+    .salary-btn { background: #007bff; }
+    .wallet-btn { background: var(--success-color); }
+    .referral-btn { background: var(--referral-color); }
+    .buy-now-float-btn {
+        background: var(--secondary-color);
+        color: #000;
+        font-size: 16px;
+    }
+
+    /* ========================================
+    Popup Modals
+    ========================================
+    */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      animation: fadeIn 0.3s ease;
+    }
+    .modal-content {
+      background: white;
+      padding: 30px;
+      border-radius: var(--border-radius);
+      width: 90%;
+      max-width: 450px;
+      text-align: left;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      animation: scaleUp 0.3s ease-out;
+    }
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 15px;
+        margin-bottom: 20px;
+    }
+    .modal-header h3 {
+      margin: 0;
+      color: var(--primary-color);
+      font-size: 22px;
+    }
+    .close {
+      font-size: 28px;
+      font-weight: bold;
+      color: #aaa;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+    .close:hover {
+        color: var(--text-color);
+    }
+    .modal-content p {
+        font-size: 16px;
+        color: #444;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 12px 0;
+    }
+    .modal-content i {
+        color: var(--primary-color);
+        font-size: 20px;
+        width: 25px;
+        text-align: center;
+    }
+    .modal-content .highlight {
+        margin-top:20px;
+        padding: 10px 15px;
+        background: #e9f5ff;
+        border-left: 4px solid var(--primary-color);
+        font-weight:bold;
+        color: #004085;
+        border-radius: 0 8px 8px 0;
+    }
+    .modal-content hr {
+        border: none;
+        border-top: 1px solid #eee;
+        margin: 20px 0;
+    }
+    .modal-content .total-income {
+        font-size: 18px;
+        font-weight: bold;
+    }
+    .modal-content button.withdraw-btn {
+        margin-top: 15px;
+        width: 100%;
+        background: var(--primary-color);
+        color: white;
+        padding: 12px 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        transition: background-color 0.3s ease;
+    }
+    .modal-content button.withdraw-btn:hover {
+        background: var(--primary-dark);
+    }
+
+    /* ========================================
+    Footer
+    ========================================
+    */
+    footer {
+        text-align: center;
+        padding: 25px;
+        margin-top: 40px;
+        background: #e9ecef;
+        color: #6c757d;
+        font-size: 14px;
+    }
+
+    /* ========================================
+    Animations
+    ========================================
+    */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes scaleUp {
+      from { transform: scale(0.9); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    @keyframes zoomEffect {
+        0% { transform: scale(1); }
+        100% { transform: scale(1.15); }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>सिर्फ ₹500 से शुरू करें और हर महीने ₹20,000 से ₹40,000 तक कमाएँ!</h1>
+      <button onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})">
+        कोर्स देखें
+      </button>
+    </div>
+  </section>
+
+  <section class="slider-container">
+      <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?q=80&w=1932&auto=format&fit=crop');">
+          <div class="slide-content">
+              <h2>यह काम कैसे करता है?</h2>
+              <p>आप सिर्फ ₹500 में कोर्स खरीदकर हमारे साथ जुड़ते हैं। इसके बाद, आप दूसरे छात्रों को यह कोर्स रेफर करते हैं। आपकी बनाई गई टीम से आपको दो तरह की इनकम होती है: फिक्स्ड मासिक सैलरी और रेफरल बोनस।</p>
+          </div>
+      </div>
+      <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=2070&auto=format&fit=crop');">
+          <div class="slide-content">
+              <h2>फिक्स्ड मासिक सैलरी</h2>
+              <p>जब आप अपनी टीम में 50 सदस्य जोड़ लेते हैं, तो आपकी ₹20,000 प्रति माह की सैलरी शुरू हो जाती है। 100 सदस्य होने पर यह सैलरी ₹40,000 प्रति माह हो जाती है, जो आपको हर महीने मिलेगी।</p>
+          </div>
+      </div>
+      <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1634902102839-3ba3a285184b?q=80&w=2070&auto=format&fit=crop');">
+          <div class="slide-content">
+              <h2>तुरंत रेफरल बोनस कमाएँ</h2>
+              <p>आपको हर रेफरल पर तुरंत बोनस मिलता है। आपके डायरेक्ट रेफरल (Level 1) पर ₹150, उनकी टीम से (Level 2) ₹75, और उनकी टीम से (Level 3) ₹25। यह आपकी सैलरी के अलावा एक्स्ट्रा कमाई है।</p>
+          </div>
+      </div>
+  </section>
+
+  <section id="courses" class="courses">
+    <div class="course-card"><h3>1. UP Police Constable</h3><p>यूपी पुलिस कांस्टेबल परीक्षा की पूरी तैयारी।</p></div>
+    <div class="course-card"><h3>2. Railway Exams (RRB)</h3><p>RRB NTPC, Group D और अन्य रेलवे परीक्षाओं की तैयारी।</p></div>
+    <div class="course-card"><h3>3. SSC CGL</h3><p>गणित, रीजनिंग, इंग्लिश और सामान्य ज्ञान की तैयारी।</p></div>
+    <div class="course-card"><h3>4. SSC CHSL (10+2)</h3><p>12वीं पास छात्रों के लिए SSC CHSL परीक्षा का गाइड।</p></div>
+    <div class="course-card"><h3>5. Banking Exams</h3><p>IBPS, SBI PO और Clerk परीक्षाओं के लिए मास्टरक्लास।</p></div>
+    <div class="course-card"><h3>6. All India Police Exams</h3><p>सभी राज्यों की पुलिस कांस्टेबल परीक्षा तैयारी।</p></div>
+    <div class="course-card"><h3>7. Defence Exams</h3><p>भारतीय वायु सेना और नौसेना भर्ती की तैयारी।</p></div>
+    <div class="course-card"><h3>8. Patwari Exams</h3><p>विभिन्न राज्यों में पटवारी और ग्राम सेवक परीक्षा की तैयारी।</p></div>
+    <div class="course-card"><h3>9. Forest Guard Exams</h3><p>वन रक्षक परीक्षा और फिजिकल टेस्ट की तैयारी।</p></div>
+    <div class="course-card"><h3>10. TET & CTET Exams</h3><p>शिक्षक पात्रता परीक्षा (TET, CTET) की पूरी तैयारी।</p></div>
+  </section>
+
+  <section id="offer-section" class="offer">
+    <h2>इस ऑफर को हाथ से जाने न दें!</h2>
+    <p>यह एक सीमित समय का ऑफर है</p>
+    <div class="price"><del>₹1500</del> <span>₹500</span></div>
+    <button class="buy-button">अभी खरीदें!</button>
+  </section>
+
+  <div class="floating-buttons">
+    <button class="salary-btn" onclick="openModal('salaryModal')"><i class="fa-solid fa-sack-dollar"></i> मेरी सैलरी</button>
+    <button class="wallet-btn" onclick="openModal('walletModal')"><i class="fa-solid fa-wallet"></i> मेरा वॉलेट</button>
+    <button class="referral-btn" onclick="openModal('referralModal')"><i class="fa-solid fa-share-nodes"></i> रेफरल इनकम</button>
+    <button class="buy-now-float-btn" onclick="document.getElementById('offer-section').scrollIntoView({behavior:'smooth'})">
+        <i class="fa-solid fa-bolt"></i> अभी खरीदें
+    </button>
+  </div>
+
+  <div id="salaryModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-sack-dollar"></i> आपकी सैलरी की जानकारी</h3>
+        <span class="close" onclick="closeModal('salaryModal')">&times;</span>
+      </div>
+      <p><i class="fa-solid fa-users"></i> 50 Users जोड़ने पर → <b>₹20,000 / महीना</b></p>
+      <p><i class="fa-solid fa-users"></i> 75 Users जोड़ने पर → <b>₹30,000 / महीना</b></p>
+      <p><i class="fa-solid fa-users"></i> 100 Users जोड़ने पर → <b>₹40,000 / महीना</b></p>
+      <p class="highlight">
+        💡 आपकी सैलरी हर महीने की 7 तारीख को आपके खाते में भेज दी जाएगी।
+      </p>
+    </div>
+  </div>
+
+  <div id="walletModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3><i class="fa-solid fa-wallet"></i> आपका वॉलेट बैलेंस</h3>
+            <span class="close" onclick="closeModal('walletModal')">&times;</span>
+        </div>
+        <p><i class="fa-solid fa-layer-group"></i> लेवल 1 इनकम: <b>₹0</b></p>
+        <p><i class="fa-solid fa-layer-group"></i> लेवल 2 इनकम: <b>₹0</b></p>
+        <p><i class="fa-solid fa-layer-group"></i> लेवल 3 इनकम: <b>₹0</b></p>
+        <p style="font-size: 13px; color: #777;">(यह इनकम आपके द्वारा रेफर किए गए यूजर्स से होती है)</p>
+        <hr>
+        <p class="total-income"><i class="fa-solid fa-coins"></i> कुल इनकम: <b>₹0</b></p>
+        <button class="withdraw-btn"><i class="fa-solid fa-money-bill-transfer"></i> पैसे निकालें</button>
+    </div>
+  </div>
+
+  <div id="referralModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-share-nodes"></i> रेफरल इनकम की जानकारी</h3>
+        <span class="close" onclick="closeModal('referralModal')">&times;</span>
+      </div>
+      <p>यह आपकी मासिक सैलरी के अलावा अतिरिक्त कमाई है, जो आपको हर जॉइनिंग पर तुरंत मिलती है।</p>
+      <hr>
+      <p><i class="fa-solid fa-user-plus"></i> <b>लेवल 1:</b> आपके डायरेक्ट रेफरल पर <b>₹150</b> मिलेंगे।</p>
+      <p><i class="fa-solid fa-user-group"></i> <b>लेवल 2:</b> आपकी टीम के मेंबर जब किसी को जोड़ेंगे, तो आपको <b>₹75</b> मिलेंगे।</p>
+      <p><i class="fa-solid fa-users-line"></i> <b>लेवल 3:</b> लेवल 2 के मेंबर जब किसी को जोड़ेंगे, तो आपको <b>₹25</b> मिलेंगे।</p>
+      <p class="highlight">
+        💡 यह बोनस तुरंत आपके वॉलेट में जुड़ जाता है, जिसे आप कभी भी निकाल सकते हैं।
+      </p>
+    </div>
+  </div>
+
+  <section class="testimonials">
+      <h2>हमारे सफल छात्र क्या कहते हैं</h2>
+      <div class="testimonial-container">
+          <div class="testimonial-card">
+              <p>"इस कोर्स ने मेरी तैयारी को नई दिशा दी। आज मैं रेलवे में कार्यरत हूँ। धन्यवाद!"</p>
+              <h4>- राहुल कुमार</h4>
+              <span>⭐⭐⭐⭐⭐</span>
+          </div>
+          <div class="testimonial-card">
+              <p>"सबसे अच्छी बात यह है कि सभी विषय बहुत ही सरल भाषा में समझाए गए हैं। बहुत मददगार।"</p>
+              <h4>- प्रिया शर्मा</h4>
+              <span>⭐⭐⭐⭐⭐</span>
+          </div>
+          <div class="testimonial-card">
+              <p>"मैंने UP पुलिस की तैयारी यहीं से की और पहली कोशिश में ही सफल हो गया। बेहतरीन कोर्स।"</p>
+              <h4>- अमन सिंह</h4>
+              <span>⭐⭐⭐⭐⭐</span>
+          </div>
+          <div class="testimonial-card">
+              <p>"एक छोटे से निवेश में इतना अच्छा मार्गदर्शन मिला, मैं सचमुच आभारी हूँ।"</p>
+              <h4>- स्नेहा गुप्ता</h4>
+              <span>⭐⭐⭐⭐⭐</span>
+          </div>
+          <div class="testimonial-card">
+              <p>"बैंकिंग परीक्षा के लिए यह सबसे अच्छा ऑनलाइन प्लेटफॉर्म है। सभी कॉन्सेप्ट क्लियर हो गए।"</p>
+              <h4>- विक्रम पटेल</h4>
+              <span>⭐⭐⭐⭐⭐</span>
+          </div>
+      </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Govt Exams Prep. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Self-invoking function to avoid polluting global scope
+    (function() {
+      // --- MODAL LOGIC ---
+      const modals = document.querySelectorAll('.modal');
+
+      window.openModal = function(id) {
+        const modal = document.getElementById(id);
+        if (modal) modal.style.display = 'flex';
+      }
+
+      window.closeModal = function(id) {
+        const modal = document.getElementById(id);
+        if (modal) modal.style.display = 'none';
+      }
+
+      // Close modal if clicked outside the content area
+      window.addEventListener('click', function(event) {
+        if (event.target.classList.contains('modal')) {
+          event.target.style.display = 'none';
+        }
+      });
+      
+      // IMPROVEMENT: Close modal with Escape key
+      window.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+          modals.forEach(modal => {
+            if (modal.style.display === 'flex') {
+              modal.style.display = 'none';
+            }
+          });
+        }
+      });
+
+
+      // --- SLIDER LOGIC ---
+      const slides = document.querySelectorAll('.slider-container .slide');
+      if (slides.length > 0) {
+        let currentSlide = 0;
+        slides[0].classList.add('active'); // Show first slide
+
+        setInterval(() => {
+          slides[currentSlide].classList.remove('active');
+          currentSlide = (currentSlide + 1) % slides.length;
+          slides[currentSlide].classList.add('active');
+        }, 5000);
+      }
+      
+
+      // --- IMPROVEMENT: ANIMATE ELEMENTS ON SCROLL ---
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target); // Stop observing after it's visible
+          }
+        });
+      }, {
+        rootMargin: '0px',
+        threshold: 0.1 // Trigger when 10% of the element is visible
+      });
+
+      const cardsToAnimate = document.querySelectorAll('.course-card');
+      cardsToAnimate.forEach(card => {
+        observer.observe(card);
+      });
+
+    })();
+  </script>
+</body>
+</html>
